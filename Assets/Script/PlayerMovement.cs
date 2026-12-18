@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using TMPro;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(LineRenderer))]
 public class PlayerMovement : MonoBehaviour
@@ -27,9 +30,28 @@ public class PlayerMovement : MonoBehaviour
 
     private Vector3 lastPoint;
 
+    //Game State
+    private bool isGameOver = false;
+
+    public TextMeshProUGUI distanceText;
+    private float distance;
+    private float startingYPosition;
+
+    public GameObject gameOverUI;
+
+
+
+
+
+
+
     private void Awake()
     {
         pathLine = GetComponent<LineRenderer>();
+
+
+        distance = 0;
+        startingYPosition = transform.position.y;
 
         pathLine.useWorldSpace = true;
         pathLine.startWidth = 0.05f;
@@ -40,6 +62,8 @@ public class PlayerMovement : MonoBehaviour
         pathPoints.Add(lastPoint);
 
         UpdatePathLine();
+
+
     }
 
     private void OnEnable()
@@ -54,6 +78,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        if (isGameOver) return;
         // Read keyboard input
         moveInput = moveAction.ReadValue<Vector2>();
 
@@ -86,6 +111,8 @@ public class PlayerMovement : MonoBehaviour
 
         // Update Line Renderer
         UpdatePathLine();
+
+        UpdateDistance();
     }
 
     private void AddPathPoint()
@@ -122,4 +149,40 @@ public class PlayerMovement : MonoBehaviour
             pathLine.SetPositions(pathPoints.ToArray());
         }
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.collider.GetComponent<EdgeCollider2D>() != null)
+        {
+            GameOver();
+        }
+    }
+
+    void UpdateDistance()
+    {
+        distance = transform.position.y - startingYPosition;
+        distanceText.text = Mathf.Max(0, Mathf.FloorToInt(distance)) + " m";
+    }
+    public void GameOver()
+    {
+        if (isGameOver) return;
+        isGameOver = true;
+
+        moveInput = Vector2.zero;
+        moveAction.Disable();
+
+        gameOverUI.SetActive(true);  
+
+    }
+
+    public void RestartGame()
+    {
+
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+
+    }
 }
+
+
+
+

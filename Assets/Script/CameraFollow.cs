@@ -17,10 +17,6 @@ public class CameraFollow : MonoBehaviour
 
         Vector3 targetPosition = player.position + offset;
 
-        transform.position = Vector3.Lerp(
-            transform.position,
-            targetPosition,
-            smoothSpeed * Time.deltaTime
-        );
+        transform.position = Vector3.Lerp(transform.position,targetPosition,smoothSpeed * Time.deltaTime);
     }
 }
