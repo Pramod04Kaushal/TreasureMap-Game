@@ -8,6 +8,7 @@ public class RoadGenerator : MonoBehaviour
     public LineRenderer leftLine;
     public LineRenderer rightLine;
     public Transform player;
+    public SpawnManager spawnManager;
 
     [Header("Road Settings")]
     public float segmentLength = 0.5f;
@@ -39,6 +40,9 @@ public class RoadGenerator : MonoBehaviour
     public EdgeCollider2D leftCollider;
     public EdgeCollider2D rightCollider;
 
+
+
+
     void Start()
     {
         if (player == null)
@@ -64,8 +68,20 @@ public class RoadGenerator : MonoBehaviour
 
         for (float y = startY; y <= endY; y += segmentLength)
         {
-            centers.Add(new Vector3(x, y, 0f));
+            Vector3 center = new Vector3(x, y, 0f);
+
+            centers.Add(center);
             widths.Add(roadWidth);
+
+            if (y > player.position.y + 3f &&
+                spawnManager != null)
+            {
+                spawnManager.SpawnRandomObject(
+                    center,
+                    Vector3.up,
+                    roadWidth
+                );
+            }
         }
 
         GenerateMoreRoad();
@@ -76,13 +92,21 @@ public class RoadGenerator : MonoBehaviour
     {
         if (player == null) return;
 
-        // Generate road ahead of player
+        // Generate road ahead
         GenerateMoreRoad();
 
-        // Remove road behind player
+        // Remove old road
         RemoveOldRoad();
 
-        // Update visible boundaries
+        // Remove old fences and power-ups
+        if (spawnManager != null)
+        {
+            spawnManager.CleanupPowerUps(
+                player.position.y
+            );
+        }
+
+        // Update road boundaries
         UpdateRoadLines();
     }
 
@@ -136,8 +160,21 @@ public class RoadGenerator : MonoBehaviour
                 currentAngle *= -0.5f;
             }
 
-            centers.Add(new Vector3(x, y, 0f));
+            Vector3 newCenter = new Vector3(x, y, 0f);
+
+            centers.Add(newCenter);
             widths.Add(width);
+
+            if (spawnManager != null)
+            {
+                Vector3 direction = (newCenter - lastPoint).normalized;
+
+                spawnManager.SpawnRandomObject(
+                    newCenter,
+                    direction,
+                    width
+                );
+            }
         }
     }
 

@@ -150,9 +150,22 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+
+    public void ChangeSize(float amount)
+    {
+        transform.localScale += Vector3.one * amount;
+    }
+
+    public void ChangeSpeed(float amount)
+    {
+        movementSpeed += amount;
+        movementSpeed = Mathf.Max(1f, movementSpeed);
+    }
+
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.GetComponent<EdgeCollider2D>() != null)
+        if (collision.collider.GetComponent<EdgeCollider2D>() != null || collision.collider.CompareTag("Fence"))
         {
             GameOver();
         }

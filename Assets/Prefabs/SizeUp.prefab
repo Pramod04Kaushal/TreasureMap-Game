@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2740770763482435319}
   - component: {fileID: 8856090690472659903}
   - component: {fileID: 6287581462821045294}
+  - component: {fileID: 1412638671063145089}
   m_Layer: 0
   m_Name: SizeUp
   m_TagString: PowerUp
@@ -130,6 +131,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: -0.05453503, y: 0.072713435}
   m_Radius: 0.712081
+--- !u!114 &1412638671063145089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283768604975325950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de916079b1fae314da0b8f2a8a99488b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PowerUp
 --- !u!1 &3464457792763795011
 GameObject:
   m_ObjectHideFlags: 0

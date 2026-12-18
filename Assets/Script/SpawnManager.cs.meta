@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 102816575b72ed4408584714c622f3f5
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - plusPowerUpPrefab: {fileID: 283768604975325950, guid: d69023ef264896143b21ee7b81ff0573, type: 3}
+  - minusPowerUpPrefab: {fileID: 2204722962184157674, guid: 1fc28a1f6cdd0f4438d79c6ade6c32f5, type: 3}
+  - fencePrefab: {fileID: 3754476391874915405, guid: d16816683ed619a4abdfe65bfb71efd0, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
