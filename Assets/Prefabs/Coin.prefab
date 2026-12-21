@@ -376,9 +376,10 @@ GameObject:
   - component: {fileID: 4502008798090622242}
   - component: {fileID: 1892364517659683596}
   - component: {fileID: 3640126323141807670}
+  - component: {fileID: -2821342247444333808}
   m_Layer: 0
   m_Name: Coin
-  m_TagString: PowerUp
+  m_TagString: Coin
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -493,8 +494,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.045442343, y: 0.072713435}
-  m_Radius: 0.75353503
+  m_Offset: {x: -0.016630284, y: 0.016283989}
+  m_Radius: 0.51692885
 --- !u!95 &3640126323141807670
 Animator:
   serializedVersion: 7
@@ -517,3 +518,15 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-2821342247444333808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8077027761633378650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78d915fc828391b40b300cc7892dbb70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Coin

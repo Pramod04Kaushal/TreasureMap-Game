@@ -8,6 +8,7 @@ public class SpawnManager : MonoBehaviour
     public GameObject plusPowerUpPrefab;
     public GameObject minusPowerUpPrefab;
     public GameObject fencePrefab;
+    public GameObject coinPrefab;
 
     [Header("Fence Settings")]
     [Range(0f, 1f)]
@@ -22,6 +23,9 @@ public class SpawnManager : MonoBehaviour
     public float minPowerUpInterval = 8f;
     public float maxPowerUpInterval = 15f;
 
+    public float minCoinInterval = 1f;
+    public float maxCoinInterval = 3f;
+
     [Header("Position Settings")]
     public float edgeMargin = 0.4f;
 
@@ -34,9 +38,14 @@ public class SpawnManager : MonoBehaviour
     private float powerUpTimer;
     private float nextPowerUpTime;
 
+    private float coinTimer;
+    private float nextCoinTime;
+    private bool coinReady = false;
+
     void Start()
     {
         SetNextPowerUpTime();
+        SetNextCoinTime();
     }
 
     void Update()
@@ -50,6 +59,15 @@ public class SpawnManager : MonoBehaviour
             SetNextPowerUpTime();
             powerUpReady = true;
         }
+
+        //Coin Timer
+        coinTimer += Time.deltaTime;
+        if(coinTimer >= nextCoinTime)
+        {
+            coinTimer = 0f;
+            SetNextCoinTime();
+            coinReady = true;
+        }
     }
 
     private bool powerUpReady = false;
@@ -59,6 +77,14 @@ public class SpawnManager : MonoBehaviour
         nextPowerUpTime = Random.Range(
             minPowerUpInterval,
             maxPowerUpInterval
+        );
+    }
+
+    void SetNextCoinTime()
+    {
+        nextCoinTime = Random.Range(
+            minCoinInterval,
+            maxCoinInterval
         );
     }
 
@@ -101,6 +127,21 @@ public class SpawnManager : MonoBehaviour
             SpawnObject(selectedPrefab, spawnPosition);
 
             powerUpReady = false;
+        }
+
+        // Spawn coin when its timer is ready
+        if (coinReady)
+        {
+            float coinOffset = Random.Range(
+                -availableWidth,
+                availableWidth
+            );
+
+            Vector3 coinPosition = center + side * coinOffset;
+
+            SpawnObject(coinPrefab, coinPosition);
+
+            coinReady = false;
         }
     }
 

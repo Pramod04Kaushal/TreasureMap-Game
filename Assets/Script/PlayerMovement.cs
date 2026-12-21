@@ -50,6 +50,10 @@ public class PlayerMovement : MonoBehaviour
     //Temporary Speed change
     private Coroutine speedEffectCoroutine;
 
+    [Header("Coin Settings")]
+    public int coinCount = 0;
+    public TextMeshProUGUI coinText;
+
 
 
 
@@ -161,6 +165,12 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void CollectCoin()
+    {
+        coinCount++;
+        coinText.text = coinCount.ToString();
+        Debug.Log("Coin Collected: " + coinCount );
+    }
 
     public void ChangeSize(float amount)
     {
