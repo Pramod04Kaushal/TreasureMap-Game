@@ -38,6 +38,17 @@ public class PlayerMovement : MonoBehaviour
     private float startingYPosition;
 
     public GameObject gameOverUI;
+    public SpawnManager spawnManager;
+
+
+    [Header("Speed Increase Settings")]
+    public float speedIncreaseAmount = 0.1f;
+    public float speedIncreaseDistance = 100f;
+
+    private float nextSpeedIncreaseDistance = 100f;
+
+    //Temporary Speed change
+    private Coroutine speedEffectCoroutine;
 
 
 
@@ -162,6 +173,38 @@ public class PlayerMovement : MonoBehaviour
         movementSpeed = Mathf.Max(1f, movementSpeed);
     }
 
+    public void ApplyTemporarySpeedChange(float amount, float duration)
+    {
+        if (speedEffectCoroutine != null)
+        {
+            StopCoroutine(speedEffectCoroutine);
+        }
+
+        speedEffectCoroutine = StartCoroutine(TemporarySpeedChange(amount, duration));
+    }
+
+    private System.Collections.IEnumerator TemporarySpeedChange(float amount, float duration)
+    {
+        // Apply speed change
+        movementSpeed = Mathf.Max(1f, movementSpeed + amount);
+
+        yield return new WaitForSeconds(duration);
+
+        // Restore previous speed
+        movementSpeed = Mathf.Max(1f, movementSpeed - amount);
+
+        speedEffectCoroutine = null;
+    }
+
+    private void IncreaseSpeedByDistance()
+    {
+        if (distance >= nextSpeedIncreaseDistance)
+        {
+            movementSpeed += speedIncreaseAmount;
+            nextSpeedIncreaseDistance += speedIncreaseDistance;
+        }
+    }
+
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
@@ -174,7 +217,11 @@ public class PlayerMovement : MonoBehaviour
     void UpdateDistance()
     {
         distance = transform.position.y - startingYPosition;
+
         distanceText.text = Mathf.Max(0, Mathf.FloorToInt(distance)) + " m";
+
+        IncreaseSpeedByDistance();
+        spawnManager.IncreseFenceSpawnRate(distance);
     }
     public void GameOver()
     {

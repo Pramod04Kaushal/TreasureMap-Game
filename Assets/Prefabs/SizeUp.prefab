@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 8856090690472659903}
   - component: {fileID: 6287581462821045294}
   - component: {fileID: 1412638671063145089}
+  - component: {fileID: 3643861705362326049}
   m_Layer: 0
   m_Name: SizeUp
   m_TagString: PowerUp
@@ -143,6 +144,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de916079b1fae314da0b8f2a8a99488b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PowerUp
+  powerUpType: 0
+  sizeChange: 0.1
+  speedChange: 0.5
+  effectDuration: 10
+--- !u!95 &3643861705362326049
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 283768604975325950}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 09f96099d9d95814f92619b22ce757f0, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &3464457792763795011
 GameObject:
   m_ObjectHideFlags: 0

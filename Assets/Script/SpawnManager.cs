@@ -11,7 +11,12 @@ public class SpawnManager : MonoBehaviour
 
     [Header("Fence Settings")]
     [Range(0f, 1f)]
-    public float fenceSpawnChance = 0.20f;
+    public float fenceSpawnChance = 0.04f;
+
+    public float fenceSpawnIncrease = 0.01f;
+    public float distanceInterval = 100f;
+    public float maxFenceSpawnChance = 0.2f;
+    private float nextDistanceIncrease = 100f;
 
     [Header("Power Up Time Settings")]
     public float minPowerUpInterval = 8f;
@@ -126,6 +131,16 @@ public class SpawnManager : MonoBehaviour
                 Destroy(spawnedObjects[i]);
                 spawnedObjects.RemoveAt(i);
             }
+        }
+    }
+
+    public void IncreseFenceSpawnRate(float distance)
+    {
+        if (distance >= nextDistanceIncrease)
+        {
+            fenceSpawnChance = Mathf.Min(fenceSpawnChance + fenceSpawnIncrease, maxFenceSpawnChance);
+            nextDistanceIncrease += distanceInterval;
+            Debug.Log("Fence Spawn Chance: " + fenceSpawnChance);
         }
     }
 }

@@ -13,7 +13,8 @@ public class PowerUp : MonoBehaviour
     public PowerUpType powerUpType;
 
     public float sizeChange = 0.1f;
-    public float speedChange = 0.1f;
+    public float speedChange = 1f;
+    public float effectDuration = 30f;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -27,13 +28,25 @@ public class PowerUp : MonoBehaviour
 
         if (powerUpType == PowerUpType.SizeUp)
         {
+            // Permanent size increase
             player.ChangeSize(sizeChange);
-            player.ChangeSpeed(-speedChange);
+
+            // Temporary speed decrease
+            player.ApplyTemporarySpeedChange(
+                -speedChange,
+                effectDuration
+            );
         }
         else if (powerUpType == PowerUpType.SizeDown)
         {
+            // Permanent size decrease
             player.ChangeSize(-sizeChange);
-            player.ChangeSpeed(speedChange);
+
+            // Temporary speed increase
+            player.ApplyTemporarySpeedChange(
+                speedChange,
+                effectDuration
+            );
         }
 
         Destroy(gameObject);
