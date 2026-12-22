@@ -53,6 +53,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Coin Settings")]
     public int coinCount = 0;
     public TextMeshProUGUI coinText;
+    private Animator coinAnimator;
 
 
 
@@ -62,6 +63,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void Awake()
     {
+        coinAnimator = coinText.GetComponent<Animator>();
         pathLine = GetComponent<LineRenderer>();
 
 
@@ -168,10 +170,19 @@ public class PlayerMovement : MonoBehaviour
     public void CollectCoin()
     {
         coinCount++;
-        coinText.text = coinCount.ToString();
+        coinAnimator.Play("Coin Update");
+        UpdateCoinUI();
+
         Debug.Log("Coin Collected: " + coinCount );
     }
 
+    private void UpdateCoinUI()
+    {
+        if (coinText != null)
+        {
+            coinText.text = "<voffset=0.15em><size=60%>$</size></voffset> " + coinCount;
+        }
+    }
     public void ChangeSize(float amount)
     {
         transform.localScale += Vector3.one * amount;
