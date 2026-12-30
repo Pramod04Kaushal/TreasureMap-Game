@@ -28,6 +28,7 @@ public class LevelNode : MonoBehaviour
 
         levelNumberText.text = number.ToString();
 
+        // Keep existing level colours.
         if (isCompleted)
         {
             backgroundImage.color = completedColor;
@@ -41,12 +42,17 @@ public class LevelNode : MonoBehaviour
             backgroundImage.color = lockedColor;
         }
 
-        levelButton.interactable = isUnlocked;
+        // IMPORTANT: Allow locked levels to be clicked.
+        levelButton.interactable = true;
 
+        // Remove old listeners.
         levelButton.onClick.RemoveAllListeners();
 
+        // Allow every level to open its details.
         levelButton.onClick.AddListener(() =>
         {
+            Debug.Log("Clicked Level: " + levelNumber);
+
             onLevelSelected?.Invoke(levelNumber);
         });
     }

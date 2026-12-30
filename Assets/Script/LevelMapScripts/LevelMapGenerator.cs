@@ -19,7 +19,9 @@ public class LevelMapGenerator : MonoBehaviour
     [SerializeField] private int curveResolution = 40;
 
     [Header("Progress")]
-    [SerializeField] private int highestUnlockedLevel = 1;
+    [SerializeField] private int highestUnlockedLevel = 4;
+
+    [SerializeField] private LevelDetailsUI levelDetailsUI;
 
     private readonly List<Vector2> levelPositions = new();
 
@@ -372,10 +374,9 @@ public class LevelMapGenerator : MonoBehaviour
 
     private void OnLevelSelected(int levelNumber)
     {
-        Debug.Log(
-            "Selected Level: " + levelNumber
-        );
-
-        // Gameplay scene connection will be added later.
+        if (levelDetailsUI != null)
+        {
+            levelDetailsUI.ShowLevel(levelNumber);
+        }
     }
 }
