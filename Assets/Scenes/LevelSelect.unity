@@ -164,6 +164,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 119417256}
+  - component: {fileID: 119417257}
   m_Layer: 5
   m_Name: LevelDetailsPanel
   m_TagString: Untagged
@@ -194,6 +195,19 @@ RectTransform:
   m_AnchoredPosition: {x: -960, y: 56.2}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &119417257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 119417255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd66c039df08ff24ab7d791cf881bc8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelDetailsUI
+  levelTitle: {fileID: 1674795842}
 --- !u!1 &241644438
 GameObject:
   m_ObjectHideFlags: 0
@@ -2044,6 +2058,7 @@ MonoBehaviour:
   cycleVariation: 25
   curveResolution: 40
   highestUnlockedLevel: 1
+  levelDetailsUI: {fileID: 119417257}
 --- !u!1 &1674795840
 GameObject:
   m_ObjectHideFlags: 0
@@ -2145,7 +2160,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 1
+  m_TextWrappingMode: 0
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
