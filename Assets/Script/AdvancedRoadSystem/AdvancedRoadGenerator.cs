@@ -61,6 +61,9 @@ public class AdvancedRoadGenerator : MonoBehaviour
     [Header("Line Settings")]
     public float lineThickness = 0.08f;
 
+    [Header("Level Configuration")]
+    public LevelConfig levelConfig;
+
     [Header("Road Sections")]
     public List<RoadSectionSettings> sections =
         new List<RoadSectionSettings>();
@@ -85,6 +88,24 @@ public class AdvancedRoadGenerator : MonoBehaviour
 
     void Start()
     {
+        // Load road sections from selected level
+        if (levelConfig != null)
+        {
+            sections = new List<RoadSectionSettings>(
+                levelConfig.roadSections
+            );
+
+            Debug.Log(
+                "Loaded " + levelConfig.levelName
+            );
+        }
+        else
+        {
+            Debug.LogWarning(
+                "No LevelConfig assigned!"
+            );
+        }
+
         if (player == null ||
             leftLine == null ||
             rightLine == null ||
